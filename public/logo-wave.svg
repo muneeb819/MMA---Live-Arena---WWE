@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" fill="none" role="img" aria-label="WAVE 2.0">
+  <defs>
+    <linearGradient id="waveBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD6FF" />
+      <stop offset="45%" stop-color="#1E88E5" />
+      <stop offset="100%" stop-color="#0A3D91" />
+    </linearGradient>
+    <linearGradient id="waveShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A3D91" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#1E88E5" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="waveWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2AA9FF" />
+      <stop offset="100%" stop-color="#1E88E5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ribbon wave mark -->
+  <g transform="translate(30 10)">
+    <path
+      d="M8 20 C 26 20, 26 112, 52 112 C 78 112, 74 28, 96 28 C 118 28, 114 112, 140 112 C 166 112, 166 20, 184 20"
+      stroke="url(#waveBand)"
+      stroke-width="30"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M8 20 C 26 20, 26 112, 52 112 C 78 112, 74 28, 96 28 C 118 28, 114 112, 140 112 C 166 112, 166 20, 184 20"
+      stroke="url(#waveShade)"
+      stroke-width="30"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.55"
+    />
+    <path
+      d="M8 14 C 26 14, 26 106, 52 106 C 78 106, 74 22, 96 22 C 118 22, 114 106, 140 106 C 166 106, 166 14, 184 14"
+      stroke="#FFFFFF"
+      stroke-opacity="0.32"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Wordmark -->
+  <text
+    x="210"
+    y="196"
+    text-anchor="middle"
+    font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
+    font-weight="900"
+    font-style="italic"
+    font-size="62"
+    letter-spacing="2"
+    fill="url(#waveWord)"
+  >WAVE</text>
+  <text
+    x="352"
+    y="168"
+    font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
+    font-weight="900"
+    font-style="italic"
+    font-size="22"
+    fill="#4A5568"
+  >2.0</text>
+</svg>

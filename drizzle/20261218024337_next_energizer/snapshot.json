@@ -1,0 +1,2199 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e793e360-8236-4e35-a676-5b81ed7cef5e",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "api_access_logs"
+      ],
+      "writes": [
+        "s|tbl|public.api_access_logs",
+        "n|tbl|public.api_access_logs",
+        "e|tbl|public.api_access_logs",
+        "n|rel|public.api_access_logs",
+        "n|type|public.api_access_logs",
+        "n|rel|public.api_access_logs_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "connection_capabilities"
+      ],
+      "writes": [
+        "s|tbl|public.connection_capabilities",
+        "n|tbl|public.connection_capabilities",
+        "e|tbl|public.connection_capabilities",
+        "n|rel|public.connection_capabilities",
+        "n|type|public.connection_capabilities",
+        "n|rel|public.connection_capabilities_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "gateway_api_keys"
+      ],
+      "writes": [
+        "s|tbl|public.gateway_api_keys",
+        "n|tbl|public.gateway_api_keys",
+        "e|tbl|public.gateway_api_keys",
+        "n|rel|public.gateway_api_keys",
+        "n|type|public.gateway_api_keys",
+        "n|rel|public.gateway_api_keys_pkey",
+        "n|rel|public.gateway_api_keys_key_hash_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "sync_snapshots"
+      ],
+      "writes": [
+        "s|tbl|public.sync_snapshots",
+        "n|tbl|public.sync_snapshots",
+        "e|tbl|public.sync_snapshots",
+        "n|rel|public.sync_snapshots",
+        "n|type|public.sync_snapshots",
+        "n|rel|public.sync_snapshots_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "vicidial_connections"
+      ],
+      "writes": [
+        "s|tbl|public.vicidial_connections",
+        "n|tbl|public.vicidial_connections",
+        "e|tbl|public.vicidial_connections",
+        "n|rel|public.vicidial_connections",
+        "n|type|public.vicidial_connections",
+        "n|rel|public.vicidial_connections_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "wallboard_agents"
+      ],
+      "writes": [
+        "s|tbl|public.wallboard_agents",
+        "n|tbl|public.wallboard_agents",
+        "e|tbl|public.wallboard_agents",
+        "n|rel|public.wallboard_agents",
+        "n|type|public.wallboard_agents",
+        "n|rel|public.wallboard_agents_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "wallboard_sound_packs"
+      ],
+      "writes": [
+        "s|tbl|public.wallboard_sound_packs",
+        "n|tbl|public.wallboard_sound_packs",
+        "e|tbl|public.wallboard_sound_packs",
+        "n|rel|public.wallboard_sound_packs",
+        "n|type|public.wallboard_sound_packs",
+        "n|rel|public.wallboard_sound_packs_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "wallboard_teams"
+      ],
+      "writes": [
+        "s|tbl|public.wallboard_teams",
+        "n|tbl|public.wallboard_teams",
+        "e|tbl|public.wallboard_teams",
+        "n|rel|public.wallboard_teams",
+        "n|type|public.wallboard_teams",
+        "n|rel|public.wallboard_teams_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "api_access_logs",
+        "api_log_conn_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.api_log_conn_created_idx",
+        "n|idx|public.api_log_conn_created_idx",
+        "e|idx|public.api_log_conn_created_idx",
+        "n|rel|public.api_log_conn_created_idx"
+      ],
+      "reads": [
+        "n|tbl|public.api_access_logs",
+        "n|sch|public",
+        "n|col|public.api_access_logs.connection_id",
+        "n|col|public.api_access_logs.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "connection_capabilities",
+        "conn_cap_unique_idx"
+      ],
+      "writes": [
+        "s|idx|public.conn_cap_unique_idx",
+        "n|idx|public.conn_cap_unique_idx",
+        "e|idx|public.conn_cap_unique_idx",
+        "n|rel|public.conn_cap_unique_idx"
+      ],
+      "reads": [
+        "n|tbl|public.connection_capabilities",
+        "n|sch|public",
+        "n|col|public.connection_capabilities.connection_id",
+        "n|col|public.connection_capabilities.function_name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "connection_capabilities",
+        "conn_cap_conn_idx"
+      ],
+      "writes": [
+        "s|idx|public.conn_cap_conn_idx",
+        "n|idx|public.conn_cap_conn_idx",
+        "e|idx|public.conn_cap_conn_idx",
+        "n|rel|public.conn_cap_conn_idx"
+      ],
+      "reads": [
+        "n|tbl|public.connection_capabilities",
+        "n|sch|public",
+        "n|col|public.connection_capabilities.connection_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "sync_snapshots",
+        "sync_snap_unique_idx"
+      ],
+      "writes": [
+        "s|idx|public.sync_snap_unique_idx",
+        "n|idx|public.sync_snap_unique_idx",
+        "e|idx|public.sync_snap_unique_idx",
+        "n|rel|public.sync_snap_unique_idx"
+      ],
+      "reads": [
+        "n|tbl|public.sync_snapshots",
+        "n|sch|public",
+        "n|col|public.sync_snapshots.connection_id",
+        "n|col|public.sync_snapshots.data_key",
+        "n|col|public.sync_snapshots.query_params"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "sync_snapshots",
+        "sync_snap_conn_idx"
+      ],
+      "writes": [
+        "s|idx|public.sync_snap_conn_idx",
+        "n|idx|public.sync_snap_conn_idx",
+        "e|idx|public.sync_snap_conn_idx",
+        "n|rel|public.sync_snap_conn_idx"
+      ],
+      "reads": [
+        "n|tbl|public.sync_snapshots",
+        "n|sch|public",
+        "n|col|public.sync_snapshots.connection_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "wallboard_agents",
+        "wb_agent_conn_idx"
+      ],
+      "writes": [
+        "s|idx|public.wb_agent_conn_idx",
+        "n|idx|public.wb_agent_conn_idx",
+        "e|idx|public.wb_agent_conn_idx",
+        "n|rel|public.wb_agent_conn_idx"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_agents",
+        "n|sch|public",
+        "n|col|public.wallboard_agents.connection_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "wallboard_sound_packs",
+        "sound_pack_conn_idx"
+      ],
+      "writes": [
+        "s|idx|public.sound_pack_conn_idx",
+        "n|idx|public.sound_pack_conn_idx",
+        "e|idx|public.sound_pack_conn_idx",
+        "n|rel|public.sound_pack_conn_idx"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_sound_packs",
+        "n|sch|public",
+        "n|col|public.wallboard_sound_packs.connection_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "wallboard_sound_packs",
+        "sound_pack_slug_idx"
+      ],
+      "writes": [
+        "s|idx|public.sound_pack_slug_idx",
+        "n|idx|public.sound_pack_slug_idx",
+        "e|idx|public.sound_pack_slug_idx",
+        "n|rel|public.sound_pack_slug_idx"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_sound_packs",
+        "n|sch|public",
+        "n|col|public.wallboard_sound_packs.sound_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "wallboard_teams",
+        "wb_team_conn_idx"
+      ],
+      "writes": [
+        "s|idx|public.wb_team_conn_idx",
+        "n|idx|public.wb_team_conn_idx",
+        "e|idx|public.wb_team_conn_idx",
+        "n|rel|public.wb_team_conn_idx"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_teams",
+        "n|sch|public",
+        "n|col|public.wallboard_teams.connection_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "api_access_logs"
+      ],
+      "writes": [
+        "s|fk|public.api_access_logs.api_access_logs_connection_id_vicidial_connections_id_fkey",
+        "n|fk|public.api_access_logs.api_access_logs_connection_id_vicidial_connections_id_fkey",
+        "e|fk|public.api_access_logs.api_access_logs_connection_id_vicidial_connections_id_fkey",
+        "n|con|public.api_access_logs.api_access_logs_connection_id_vicidial_connections_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.api_access_logs",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.api_access_logs.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "connection_capabilities"
+      ],
+      "writes": [
+        "s|fk|public.connection_capabilities.connection_capabilities_E7y9ShdzrN1O_fkey",
+        "n|fk|public.connection_capabilities.connection_capabilities_E7y9ShdzrN1O_fkey",
+        "e|fk|public.connection_capabilities.connection_capabilities_E7y9ShdzrN1O_fkey",
+        "n|con|public.connection_capabilities.connection_capabilities_E7y9ShdzrN1O_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.connection_capabilities",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.connection_capabilities.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "gateway_api_keys"
+      ],
+      "writes": [
+        "s|fk|public.gateway_api_keys.gateway_api_keys_connection_id_vicidial_connections_id_fkey",
+        "n|fk|public.gateway_api_keys.gateway_api_keys_connection_id_vicidial_connections_id_fkey",
+        "e|fk|public.gateway_api_keys.gateway_api_keys_connection_id_vicidial_connections_id_fkey",
+        "n|con|public.gateway_api_keys.gateway_api_keys_connection_id_vicidial_connections_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gateway_api_keys",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.gateway_api_keys.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sync_snapshots"
+      ],
+      "writes": [
+        "s|fk|public.sync_snapshots.sync_snapshots_connection_id_vicidial_connections_id_fkey",
+        "n|fk|public.sync_snapshots.sync_snapshots_connection_id_vicidial_connections_id_fkey",
+        "e|fk|public.sync_snapshots.sync_snapshots_connection_id_vicidial_connections_id_fkey",
+        "n|con|public.sync_snapshots.sync_snapshots_connection_id_vicidial_connections_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sync_snapshots",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.sync_snapshots.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "wallboard_agents"
+      ],
+      "writes": [
+        "s|fk|public.wallboard_agents.wallboard_agents_connection_id_vicidial_connections_id_fkey",
+        "n|fk|public.wallboard_agents.wallboard_agents_connection_id_vicidial_connections_id_fkey",
+        "e|fk|public.wallboard_agents.wallboard_agents_connection_id_vicidial_connections_id_fkey",
+        "n|con|public.wallboard_agents.wallboard_agents_connection_id_vicidial_connections_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_agents",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.wallboard_agents.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "wallboard_sound_packs"
+      ],
+      "writes": [
+        "s|fk|public.wallboard_sound_packs.wallboard_sound_packs_Ch76fZ5NOk4Q_fkey",
+        "n|fk|public.wallboard_sound_packs.wallboard_sound_packs_Ch76fZ5NOk4Q_fkey",
+        "e|fk|public.wallboard_sound_packs.wallboard_sound_packs_Ch76fZ5NOk4Q_fkey",
+        "n|con|public.wallboard_sound_packs.wallboard_sound_packs_Ch76fZ5NOk4Q_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_sound_packs",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.wallboard_sound_packs.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "wallboard_teams"
+      ],
+      "writes": [
+        "s|fk|public.wallboard_teams.wallboard_teams_connection_id_vicidial_connections_id_fkey",
+        "n|fk|public.wallboard_teams.wallboard_teams_connection_id_vicidial_connections_id_fkey",
+        "e|fk|public.wallboard_teams.wallboard_teams_connection_id_vicidial_connections_id_fkey",
+        "n|con|public.wallboard_teams.wallboard_teams_connection_id_vicidial_connections_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.wallboard_teams",
+        "n|sch|public",
+        "n|tbl|public.vicidial_connections",
+        "n|sch|public",
+        "n|col|public.wallboard_teams.connection_id",
+        "n|col|public.vicidial_connections.id",
+        "e|uniqueness|public.vicidial_connections.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "api_access_logs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "connection_capabilities",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "gateway_api_keys",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "sync_snapshots",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "vicidial_connections",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "wallboard_agents",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "wallboard_sound_packs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "wallboard_teams",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "function_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "source",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'dashboard'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "http_status",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "200",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "outcome",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "latency_ms",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "message",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "function_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "category",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "label",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "raw_response",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "http_status",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "latency_ms",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "checked_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "key_prefix",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "key_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "last_used_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "is_revoked",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "data_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "query_params",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "payload_json",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "record_count",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "fetched_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "base_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "api_path",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'/vicidial/non_agent_api.php'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "username",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "password_encrypted",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "source_tag",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'ViciPulse'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "mode",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'live'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "status_message",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "vici_version",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "vici_build",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "server_timezone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "auto_sync_seconds",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "60",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "last_synced_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "last_probed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "agent_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "display_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "team_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "entrance_style",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "script",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "sound_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "display_style",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'wwe'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "music_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "sfx_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "voice_mode",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'browser'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "api_provider",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'elevenlabs'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "api_voice_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "voice_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "rate",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "pitch",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "volume",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "script",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "sort_order",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "connection_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "team_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "display_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "color",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'#2AA9FF'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "entrance_style",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "script",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "api_log_conn_created_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "conn_cap_unique_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "function_name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "conn_cap_conn_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "sync_snap_unique_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "data_key",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "query_params",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "sync_snap_conn_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "wb_agent_conn_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "sound_pack_conn_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "sound_pack_slug_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "sound_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "wb_team_conn_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "connection_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "api_access_logs_connection_id_vicidial_connections_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "connection_capabilities_E7y9ShdzrN1O_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "gateway_api_keys_connection_id_vicidial_connections_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "sync_snapshots_connection_id_vicidial_connections_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "wallboard_agents_connection_id_vicidial_connections_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "wallboard_sound_packs_Ch76fZ5NOk4Q_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "wallboard_teams_connection_id_vicidial_connections_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "connection_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "vicidial_connections",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "api_access_logs",
+      "name": "api_access_logs_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "connection_capabilities",
+      "name": "connection_capabilities_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "gateway_api_keys_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "sync_snapshots",
+      "name": "sync_snapshots_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "vicidial_connections",
+      "name": "vicidial_connections_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_agents",
+      "name": "wallboard_agents_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_sound_packs",
+      "name": "wallboard_sound_packs_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "wallboard_teams",
+      "name": "wallboard_teams_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "gateway_api_keys",
+      "name": "gateway_api_keys_key_hash_key",
+      "nameExplicit": false,
+      "columns": [
+        "key_hash"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}

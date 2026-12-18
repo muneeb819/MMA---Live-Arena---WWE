@@ -1,0 +1,530 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f3f7;
+  --color-cobalt: #1e88e5;
+  --color-cobalt-dark: #0b4fa8;
+  --color-cobalt-soft: #e3f2ff;
+  --color-teal: #0d9488;
+  --color-amber: #d97706;
+  --color-crimson: #e11d48;
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #94a3b8;
+  --color-border-hairline: #e2e8f0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  border-color: #e2e8f0;
+}
+
+html,
+body {
+  background-color: #f6f8fb;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Subtle refined scrollbars for wide telemetry tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Broadcast Wallboard Glassmorphism Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes broadcast-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-broadcast-shimmer {
+  animation: broadcast-shimmer 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes drop-alert-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55), inset 0 0 12px rgba(244, 63, 94, 0.22);
+    border-color: rgba(244, 63, 94, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px rgba(244, 63, 94, 0.35), inset 0 0 18px rgba(244, 63, 94, 0.35);
+    border-color: rgba(251, 113, 133, 1);
+  }
+}
+
+.animate-drop-alert {
+  animation: drop-alert-glow 1.35s ease-in-out infinite;
+}
+
+.broadcast-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================================================
+   BROADCAST DARK THEME — live sports match look & feel
+   Enabled by <html class="vp-broadcast"> (default)
+   ============================================================ */
+
+@keyframes vp-beam-sweep {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+
+@keyframes vp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -22px, 0) scale(1.05);
+  }
+}
+
+@keyframes vp-equip {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vp-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes vp-flash {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.vp-beam {
+  animation: vp-beam-sweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.vp-float-slow {
+  animation: vp-float 16s ease-in-out infinite;
+}
+
+.vp-equip-bar {
+  transform-origin: bottom center;
+  animation: vp-equip 1.1s ease-in-out infinite;
+}
+
+.vp-marquee {
+  animation: vp-marquee 34s linear infinite;
+}
+
+.vp-flash-once {
+  animation: vp-flash 0.55s ease-out forwards;
+}
+
+.vp-broadcast {
+  color-scheme: dark;
+}
+
+.vp-broadcast body {
+  background-color: #050811;
+  color: #e2e8f0;
+}
+
+/* Surfaces */
+.vp-broadcast .bg-white {
+  background-color: rgba(12, 19, 34, 0.8);
+}
+.vp-broadcast .bg-white\/95,
+.vp-broadcast .bg-white\/90 {
+  background-color: rgba(7, 12, 22, 0.9);
+}
+.vp-broadcast .bg-white\/80 {
+  background-color: rgba(10, 16, 28, 0.82);
+}
+.vp-broadcast .bg-\[\#f6f8fb\] {
+  background-color: transparent;
+}
+.vp-broadcast .bg-slate-50,
+.vp-broadcast .bg-slate-50\/60,
+.vp-broadcast .bg-slate-50\/70,
+.vp-broadcast .bg-slate-50\/80,
+.vp-broadcast .bg-slate-50\/95 {
+  background-color: rgba(255, 255, 255, 0.035);
+}
+.vp-broadcast .bg-slate-100,
+.vp-broadcast .bg-slate-100\/80 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.vp-broadcast .bg-slate-200 {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.vp-broadcast .bg-\[\#eef4ff\],
+.vp-broadcast .bg-\[\#eef4ff\]\/60,
+.vp-broadcast .bg-\[\#eef4ff\]\/70 {
+  background-color: rgba(56, 132, 255, 0.18);
+}
+.vp-broadcast .bg-teal-50,
+.vp-broadcast .bg-teal-50\/70,
+.vp-broadcast .bg-teal-100 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+.vp-broadcast .bg-emerald-50,
+.vp-broadcast .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+.vp-broadcast .bg-rose-50,
+.vp-broadcast .bg-rose-50\/60,
+.vp-broadcast .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.16);
+}
+.vp-broadcast .bg-amber-50,
+.vp-broadcast .bg-amber-50\/60,
+.vp-broadcast .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+.vp-broadcast .bg-indigo-50,
+.vp-broadcast .bg-indigo-50\/70,
+.vp-broadcast .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+.vp-broadcast .bg-violet-50,
+.vp-broadcast .bg-violet-100 {
+  background-color: rgba(139, 92, 246, 0.18);
+}
+.vp-broadcast .bg-blue-50,
+.vp-broadcast .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+/* Typography */
+.vp-broadcast .text-slate-900 {
+  color: #f8fafc;
+}
+.vp-broadcast .text-slate-800 {
+  color: #e2e8f0;
+}
+.vp-broadcast .text-slate-700 {
+  color: #cbd5e1;
+}
+.vp-broadcast .text-slate-600 {
+  color: #a3b3c9;
+}
+.vp-broadcast .text-slate-500 {
+  color: #8fa1ba;
+}
+.vp-broadcast .text-slate-400 {
+  color: #6f8199;
+}
+.vp-broadcast .text-teal-800,
+.vp-broadcast .text-teal-700 {
+  color: #5eead4;
+}
+.vp-broadcast .text-rose-800,
+.vp-broadcast .text-rose-700,
+.vp-broadcast .text-rose-900 {
+  color: #fda4af;
+}
+.vp-broadcast .text-amber-800,
+.vp-broadcast .text-amber-700,
+.vp-broadcast .text-amber-900 {
+  color: #fcd34d;
+}
+.vp-broadcast .text-indigo-800,
+.vp-broadcast .text-indigo-700 {
+  color: #a5b4fc;
+}
+.vp-broadcast .text-violet-800,
+.vp-broadcast .text-violet-700 {
+  color: #c4b5fd;
+}
+.vp-broadcast .text-\[\#274f9e\],
+.vp-broadcast .text-\[\#1e3a8a\] {
+  color: #93c5fd;
+}
+.vp-broadcast .text-\[\#3366cc\] {
+  color: #7ab0ff;
+}
+
+/* Hairlines & dividers */
+.vp-broadcast .border-slate-200,
+.vp-broadcast .border-slate-200\/80,
+.vp-broadcast .border-slate-200\/90,
+.vp-broadcast .border-slate-100,
+.vp-broadcast .border-slate-300 {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.vp-broadcast .border-teal-200,
+.vp-broadcast .border-teal-200\/70,
+.vp-broadcast .border-teal-200\/80 {
+  border-color: rgba(45, 212, 191, 0.36);
+}
+.vp-broadcast .border-rose-200,
+.vp-broadcast .border-rose-200\/70,
+.vp-broadcast .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.4);
+}
+.vp-broadcast .border-amber-200,
+.vp-broadcast .border-amber-200\/70,
+.vp-broadcast .border-amber-200\/80 {
+  border-color: rgba(251, 191, 36, 0.4);
+}
+.vp-broadcast .border-indigo-200,
+.vp-broadcast .border-indigo-200\/80,
+.vp-broadcast .border-blue-200,
+.vp-broadcast .border-blue-200\/80 {
+  border-color: rgba(129, 140, 248, 0.4);
+}
+.vp-broadcast .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+.vp-broadcast .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+/* Interactive states */
+.vp-broadcast .hover\:bg-slate-50:hover,
+.vp-broadcast .hover\:bg-slate-50\/70:hover,
+.vp-broadcast .hover\:bg-slate-50\/80:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.vp-broadcast .hover\:bg-slate-100:hover,
+.vp-broadcast .hover\:bg-slate-100\/70:hover,
+.vp-broadcast .hover\:bg-slate-200\/70:hover {
+  background-color: rgba(255, 255, 255, 0.11);
+}
+.vp-broadcast .hover\:bg-\[\#eef4ff\]:hover {
+  background-color: rgba(56, 132, 255, 0.28);
+}
+.vp-broadcast .hover\:bg-rose-50:hover,
+.vp-broadcast .hover\:bg-rose-100:hover {
+  background-color: rgba(244, 63, 94, 0.24);
+}
+.vp-broadcast .hover\:text-slate-900:hover,
+.vp-broadcast .hover\:text-slate-800:hover,
+.vp-broadcast .hover\:text-slate-700:hover {
+  color: #f8fafc;
+}
+.vp-broadcast .hover\:text-slate-600:hover {
+  color: #e2e8f0;
+}
+.vp-broadcast .placeholder\:text-slate-400::placeholder,
+.vp-broadcast .placeholder\:text-slate-500::placeholder {
+  color: #5f7089;
+}
+.vp-broadcast .placeholder\:text-slate-300::placeholder {
+  color: #64748b;
+}
+
+/* Elevation */
+.vp-broadcast .shadow-xs,
+.vp-broadcast .shadow-sm {
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.8);
+}
+.vp-broadcast .shadow-lg,
+.vp-broadcast .shadow-xl,
+.vp-broadcast .shadow-2xl {
+  box-shadow: 0 26px 70px -20px rgba(0, 0, 0, 0.9);
+}
+
+
+/* ============================================================
+   WAVE 2.0 BRAND RE-SKIN — palette sampled from the official logo
+   (sky #7FD6FF · azure #2AA9FF · blue #1E88E5 · deep #0B4FA8 · navy #0A3D91)
+   Maps legacy cobalt accents onto the brand blue everywhere.
+   ============================================================ */
+
+.bg-\[\#3366cc\] {
+  background-color: #1e88e5;
+}
+.bg-\[\#274f9e\] {
+  background-color: #0b4fa8;
+}
+.hover\:bg-\[\#274f9e\]:hover {
+  background-color: #0b4fa8;
+}
+.text-\[\#3366cc\] {
+  color: #1e88e5;
+}
+.text-\[\#274f9e\],
+.text-\[\#1e3a8a\] {
+  color: #0b4fa8;
+}
+.bg-\[\#eef4ff\] {
+  background-color: #e3f2ff;
+}
+.bg-\[\#eef4ff\]\/60,
+.bg-\[\#eef4ff\]\/70 {
+  background-color: rgba(227, 242, 255, 0.72);
+}
+.hover\:bg-\[\#eef4ff\]:hover {
+  background-color: #d2e9ff;
+}
+.border-\[\#3366cc\] {
+  border-color: #1e88e5;
+}
+.focus\:border-\[\#3366cc\]:focus {
+  border-color: #1e88e5;
+}
+.focus\:ring-\[\#3366cc\]\/15:focus {
+  --tw-ring-color: rgba(30, 136, 229, 0.22);
+}
+.ring-\[\#3366cc\]\/15,
+.ring-\[\#3366cc\]\/20 {
+  --tw-ring-color: rgba(30, 136, 229, 0.22);
+}
+.selection\:bg-\[\#3366cc\]\/15::selection {
+  background-color: rgba(30, 136, 229, 0.22);
+}
+
+/* Broadcast dark theme brand accents */
+.vp-broadcast .bg-\[\#3366cc\] {
+  background-color: #1e88e5;
+}
+.vp-broadcast .text-\[\#3366cc\] {
+  color: #5cb8ff;
+}
+.vp-broadcast .text-\[\#274f9e\],
+.vp-broadcast .text-\[\#1e3a8a\] {
+  color: #93cdff;
+}
+.vp-broadcast .bg-\[\#eef4ff\],
+.vp-broadcast .bg-\[\#eef4ff\]\/60,
+.vp-broadcast .bg-\[\#eef4ff\]\/70 {
+  background-color: rgba(42, 169, 255, 0.2);
+}
+.vp-broadcast .hover\:bg-\[\#eef4ff\]:hover {
+  background-color: rgba(42, 169, 255, 0.32);
+}
+
+.wave-gradient {
+  background-image: linear-gradient(90deg, #2aa9ff 0%, #1e88e5 55%, #0b4fa8 100%);
+}
+.wave-glow {
+  box-shadow: 0 0 26px rgba(42, 169, 255, 0.45);
+}
+
+/* ============================================================
+   PREMIUM MOTION & OPTICAL EFFECTS
+   ============================================================ */
+
+@keyframes vp-grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2%, 1%);
+  }
+  50% {
+    transform: translate(1%, -2%);
+  }
+  75% {
+    transform: translate(2%, 2%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.vp-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  animation: vp-grain-shift 1.1s steps(4) infinite;
+}
+
+.vp-vignette {
+  background: radial-gradient(ellipse at center, transparent 56%, rgba(2, 6, 16, 0.55) 100%);
+}
+
+/* Chromatic aberration (after-effects style RGB split) */
+.vp-chromatic {
+  text-shadow:
+    -0.035em 0 rgba(255, 0, 110, 0.55),
+    0.035em 0 rgba(0, 200, 255, 0.55);
+}
+
+/* Anamorphic lens flare */
+.vp-lens-flare {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.6), transparent 22%),
+    radial-gradient(ellipse 62% 7% at 50% 50%, rgba(127, 214, 255, 0.55), transparent 70%);
+}
+
+/* Periodic specular shine sweep */
+.vp-shine {
+  position: relative;
+  overflow: hidden;
+}
+.vp-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: vp-beam-sweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.vp-glass {
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+
+h1 {
+  font-family: var(--font-display), var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-grain,
+  .vp-shine::after {
+    animation: none;
+  }
+}
